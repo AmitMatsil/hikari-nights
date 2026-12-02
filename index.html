@@ -19,7 +19,7 @@ button { font: inherit; color: inherit; background: var(--glass); border: 1px so
 button:disabled { opacity: .45; cursor: default; }
 .insta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; color: #fff; text-decoration: none;
   font-weight: 600; background: linear-gradient(60deg, #b3560c, #c8243f 45%, #8a2a9c); pointer-events: auto; }
-.insta:hover { filter: brightness(1.15); } .insta.big { font-size: 18px; min-height: 52px; padding: 0 24px; }
+.insta:hover { filter: brightness(1.15); }
 #gatelinks { margin-top: 18px; }
 button:hover { border-color: var(--soft); }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
@@ -29,20 +29,16 @@ button[aria-pressed=true], button[aria-current=true] { background: var(--ink); c
 #sky { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: -2; }
 #ground { position: fixed; left: 0; right: 0; top: var(--base, 60%); bottom: -20px; z-index: -1; overflow: hidden; transition: transform 1.4s, opacity 1.4s;
   -webkit-mask-image: linear-gradient(transparent, #000 26px); mask-image: linear-gradient(transparent, #000 26px); }
-#playa { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: -1; transition: opacity .8s; }
-#playa.away { opacity: 0; }
-#ground.away { transform: translateY(100%); opacity: 0; }
+#playa { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: -1; }
 #ground canvas, #dark, #tint { position: absolute; inset: 0; width: 100%; height: 100%; }
 #dark { background: #05040a; }
 #lit { position: absolute; inset: 0; isolation: isolate; -webkit-mask-image: radial-gradient(ellipse 62vw 260px at 50% var(--foot, 50%), #000, rgba(0,0,0,.4) 50%, transparent); mask-image: radial-gradient(ellipse 62vw 260px at 50% var(--foot, 50%), #000, rgba(0,0,0,.4) 50%, transparent); }
-.logo { display: block; margin: 0 auto 22px; } #end .logo { margin: 56px auto 24px; }
-#credits { font-size: 13px; }
+.logo { display: block; margin: 0 auto 22px; }
 #tint { mix-blend-mode: multiply; transition: background-color .5s; }
 #stage { position: fixed; inset: 0; height: 100svh; display: flex; flex-direction: column; align-items: center;
   justify-content: space-between; padding: max(10px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
   pointer-events: none; transition: opacity .6s; }
 #stage button { pointer-events: auto; }
-#stage.away { opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }
 #nights { display: flex; gap: 6px; }
 #nights button { padding: 0 13px; font: 600 13px var(--mono); }
 .aboutbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #ffd23d; color: #1a1020; font-weight: 700;
@@ -52,12 +48,12 @@ button[aria-pressed=true], button[aria-current=true] { background: var(--ink); c
 .textlink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: inherit; }
 .insta span { unicode-bidi: plaintext; }
 #nights .lang { padding: 0 11px; }
-.he #when, .he #nights button, .he #numbers b { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+.he #when, .he #nights button { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
 .he #nights button:not(.lang):not(#mute) { font-size: 16px; min-width: 44px; padding: 0 6px; }
 .mutebtn { display: inline-grid; place-items: center; } .mutebtn.off .on, .mutebtn:not(.off) .x { display: none; }
 /* the top bar's button isn't there on the welcome screen and at the end: this one is */
 #mute2 { position: fixed; z-index: 11; top: max(12px, env(safe-area-inset-top)); right: 14px; width: 46px; padding: 0; }
-.inside:not(.ended) #mute2 { display: none; }
+.inside #mute2 { display: none; }
 #aboutframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 20; background: #05061a; }
 .reading, .reading body { overflow: hidden; }
 #wallbox { position: relative; width: var(--wall); aspect-ratio: 30 / 36; margin: calc(var(--wall) * .17) 0 calc(var(--wall) * .18); flex: none; }
@@ -88,17 +84,6 @@ h1 { font-size: clamp(38px, 9vw, 84px); line-height: 1.02; font-weight: 650; let
 #gate p { max-width: 34em; margin: 0 auto 28px; color: var(--soft); font-size: 18px; text-wrap: pretty; }
 #gate .go { background: var(--ink); color: #0a0a18; font-weight: 650; padding: 0 24px; }
 
-#end { position: relative; padding: 18vh 20px 30vh; max-width: 760px; margin: 0 auto; text-align: center; }
-#end h2 { font-size: clamp(30px, 6vw, 54px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 12px; text-wrap: balance; }
-#end p { color: var(--soft); max-width: 36em; margin: 0 auto 20px; }
-#numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 40%), 1fr)); gap: 28px 18px; margin: 56px 0; }
-#numbers b { display: block; font: 600 34px var(--mono); }
-#numbers span { color: var(--soft); font-size: 14px; }
-#top { list-style: none; padding: 0; margin: 0 auto 48px; max-width: 460px; text-align: left; }
-#top li { display: grid; grid-template-columns: 9.5em 1fr 2em; gap: 10px; align-items: center; padding: 4px 0; }
-#top i { height: 12px; border-radius: 2px; background: var(--hot); }
-#top em { font: 600 14px var(--mono); text-align: right; }
-#end h3 { font-size: 20px; margin: 0 0 10px; }
 
 dialog { width: min(920px, 100vw); max-width: none; height: min(86vh, 100svh); max-height: none; padding: 0; border: 1px solid var(--line);
   border-radius: 18px; background: #0a0a18; color: var(--ink); }
@@ -117,7 +102,6 @@ dialog::backdrop { background: rgba(3,3,12,.8); }
 @media (max-width: 640px) { #controls { gap: 6px; flex-wrap: nowrap; } #controls button { padding: 0 10px; font-size: 14px; white-space: nowrap; } #insta { padding: 0 12px; } #insta span, #share span, #download span { display: none; } #share svg, #download svg { display: block; } #share, #download { min-width: 44px; } #controls .aboutbtn { padding: 0 13px; } }
 @media (max-width: 480px) { :root { --wall: min(62vw, calc((100svh - 404px) / 1.55)); } #wallbox { margin-top: calc(var(--wall) * .17 + 74px); } #nights { gap: 3px; } #nights button, #nights .lang { padding: 0 8px; } .he #nights button:not(.lang):not(#mute) { min-width: 40px; } .row button { padding: 0 13px; font-size: 14px; }  #nights { gap: 4px; }
   #finder header { padding: 12px 10px; gap: 4px; } #finder header button { padding: 0 9px; font-size: 14px; } }
-@media (min-width: 700px) { #numbers { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 389px) { #controls { gap: 4px; } #controls button { padding: 0 7px; } #controls .aboutbtn { padding: 0 10px; } #insta { padding: 0 10px; } }
 @media (max-height: 520px) { #insta span, #share span, #download span { display: none; } #share svg, #download svg { display: block; } #insta { padding: 0 12px; } #controls { gap: 6px; } #controls button { padding: 0 12px; } #nights { gap: 4px; } #nights button { padding: 0 9px; } :root { --wall: min(34vw, calc((100svh - 64px) / 1.55)); }
   #stage { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: 1fr auto auto; gap: 6px; place-items: center; }
@@ -167,8 +151,6 @@ dialog::backdrop { background: rgba(3,3,12,.8); }
 </main>
 
 <div id="track" aria-hidden="true"></div>
-<section id="end" data-dir></section>
-
 <dialog id="finder" data-dir data-tl aria-label="Find your drawing"><header><button class="mutebtn" id="mute3"></button><button id="closefind" data-t>Close</button></header><div id="grid"></div></dialog>
 
 <div id="gate" data-dir>
@@ -182,12 +164,12 @@ dialog::backdrop { background: rgba(3,3,12,.8); }
 </div>
 <button id="mute2" class="mutebtn"></button>
 <div id="toast" data-dir role="status" hidden></div>
-<script src="i18n.js?v=de4b3a7b"></script>
-<script src="sound.js?v=de4b3a7b"></script>
-<script src="player.js?v=de4b3a7b"></script>
-<script src="sand.js?v=de4b3a7b"></script>
-<script src="playa.js?v=de4b3a7b"></script>
-<script src="playa3d.js?v=de4b3a7b"></script>
-<script src="app.js?v=de4b3a7b"></script>
+<script src="i18n.js?v=b0f7eb8f"></script>
+<script src="sound.js?v=b0f7eb8f"></script>
+<script src="player.js?v=b0f7eb8f"></script>
+<script src="sand.js?v=b0f7eb8f"></script>
+<script src="playa.js?v=b0f7eb8f"></script>
+<script src="playa3d.js?v=b0f7eb8f"></script>
+<script src="app.js?v=b0f7eb8f"></script>
 </body>
 </html>

@@ -17,11 +17,10 @@ const HE = {
   "path rebuilt from the finished picture": "סדר הציור שוחזר מהתמונה הסופית", "drawn in the real order": "מצויר בסדר האמיתי", "path partly rebuilt": "סדר הציור שוחזר בחלקו",
   "Link copied": "הקישור הועתק", "Picture saved": "התמונה נשמרה", "The picture didn't work. Try again.": "התמונה לא הצליחה. נסו שוב.",
   "The drawings didn't load. Check the connection and reload the page.": "הציורים לא נטענו. בדקו את החיבור וטענו את הדף מחדש.",
-  "drawings": "ציורים", "scans": "סריקות", "squares of light": "ריבועים של אור", "the wall recognized": "ציורים שהקיר זיהה",
-  "shapes it knew but never spotted": "צורות שהקיר הכיר ולא זיהה אף פעם",
-  "Follow @hikari_torii": "עקבו אחרי \u2066@hikari_torii\u2069", "What was Hikari-E?": "מה זה היה היקארי-E?", "Back to the first night": "חזרה ללילה הראשון",
-  "Every star is a drawing": "כל כוכב הוא ציור", "Tap one to open it.": "געו בכוכב כדי לפתוח אותו.", "What the wall saw most": "מה הקיר ראה הכי הרבה", "Never recognized": "לא זוהו אף פעם",
-  "fire, stick figure": "אש, איש קו",
+  "drawings": "ציורים", 
+  "Follow @hikari_torii": "עקבו אחרי \u2066@hikari_torii\u2069", 
+  
+  
 
   // the About page
   "Back to the nights": "חזרה ללילות",
@@ -79,21 +78,20 @@ const HE = {
   "A surface of 1.5 by 1.8 metres, with 36 rows of LED strip and 3,240 lights. Three lights made one square, so every drawing had 30 by 36 squares.":
     "משטח של 1.5 על 1.8 מטר, עם 36 שורות של פס לד ו-3,240 נורות. שלוש נורות יצרו ריבוע אחד, אז בכל ציור היו 30 על 36 ריבועים.",
   "Five nights in numbers": "חמישה לילות במספרים",
-  "drawings on this site": "ציורים באתר הזה", "presses of SCAN": "לחיצות על SCAN", "squares of light, at least": "ריבועים של אור, לפחות", "drawings the wall recognized": "ציורים שהקיר זיהה",
+  "drawings on this site": "ציורים באתר הזה", "presses of SCAN": "לחיצות על SCAN", "drawings the wall recognized": "ציורים שהקיר זיהה",
   "Eight pictures of what happened. Download them and post them: they're made for Instagram.": "שמונה תמונות של מה שקרה. אפשר להוריד ולפרסם: הן מותאמות לאינסטגרם.",
   "The festival in eight pictures": "הפסטיבל בשמונה תמונות",
   "Download all 8": "הורדת כל ה-8",
   "See the charts as tables": "הגרפים כטבלאות",
   "hearts": "לבבות", "smiling faces": "פרצופים מחייכים", "penises": "בולבולים",
-  "shapes the wall knew but never recognized, like Pikachu and the watermelon": "צורות שהקיר הכיר ולא זיהה אף פעם, כמו פיקאצ'ו ואבטיח",
-  "We counted the hearts, faces and penises by eye too, including the ones the wall missed.": "את הלבבות, הפרצופים והבולבולים ספרנו גם בעין, כולל אלה שהקיר פספס.", "drawings in the busiest hour, Wednesday from 02:00": "ציורים בשעה העמוסה ביותר, יום רביעי מ-02:00",
+  "We counted the hearts, faces and penises by eye too, including the ones the wall missed.": "את הלבבות, הפרצופים והבולבולים ספרנו גם בעין, כולל אלה שהקיר פספס.", 
   "About this site": "על האתר הזה",
   "Here you can scroll through the drawings people scanned from 2 to 7 November 2026, in order. Some replay exactly as they were painted. For the others only the scanned picture was saved, so their path is rebuilt, and the page says so.":
     "כאן אפשר לגלול בין הציורים שאנשים סרקו בין 2 ל-7 בנובמבר 2026, לפי הסדר. חלקם מוצגים בדיוק כמו שצוירו. מהאחרים נשמרה רק התמונה שנסרקה, ולכן סדר הציור שלהם שוחזר, וזה כתוב ליד הציור.",
   "We took out hate symbols. Everything else is here the way people drew it, rude ones included. A drawing being here is a record of what happened at the wall, not our message.":
     "הוצאנו סמלי שנאה. כל השאר כאן כמו שאנשים ציירו, כולל הגסים. ציור שמופיע כאן הוא תיעוד של מה שקרה ליד הקיר, לא מסר שלנו.",
-  "Around the wall are 3D versions of other works from Midburn 2026. Most of their makers are credited at the end of the timeline.":
-    "מסביב לקיר יש גרסאות תלת-ממד של יצירות אחרות ממידברן 2026. לרוב היוצרים יש קרדיט בסוף ציר הזמן.",
+  "Around the wall are our own 3D versions of other works from Midburn 2026.":
+    "מסביב לקיר יש גרסאות תלת-ממד שלנו ליצירות אחרות ממידברן 2026.",
   "Is one of the drawings yours, or do you want it taken down? Write to us on Instagram with its number.":
     "אחד הציורים שלכם, או שאתם רוצים שנוריד אותו? כתבו לנו באינסטגרם עם המספר שלו.",
   "See the drawings": "לציורים",

@@ -217,7 +217,8 @@
       table(L("Hearts, smiling faces and penises", "לבבות, פרצופים מחייכים ובולבולים"), ["", L("Recognized", "זוהו"), L("Missed", "פוספסו"), L("Total", "סך הכול")],
         [["heart", "Hearts", "לבבות"], ["smiley face", "Smiling faces", "פרצופים מחייכים"], ["penis", "Penises", "בולבולים"]].map(([s, a, b]) => [L(a, b), byShape[s].got, byShape[s].all - byShape[s].got, byShape[s].all])),
       table(L("Squares of light by colour", "ריבועים של אור לפי צבע"), [L("Colour", "צבע"), L("Squares", "ריבועים")], Object.entries(perColour).sort((a, b) => b[1] - a[1]).map(([h, n]) => [L(...COLOURS[h]), num(n)])),
-      table(L("Drawings in each hour (3 more came after 06:00 on Saturday)", "ציורים בכל שעה (עוד 3 הגיעו אחרי 06:00 בשבת)"), ["", ...NIGHTS()], Array.from({ length: 24 }, (_, k) => [String((k + 6) % 24).padStart(2, "0") + ":00", ...perHour.map(r => r[k])])));
+      table(L("Drawings in each hour (3 more came after 06:00 on Saturday)", "ציורים בכל שעה (עוד 3 הגיעו אחרי 06:00 בשבת)"), ["", ...NIGHTS()], Array.from({ length: 24 }, (_, k) => [String((k + 6) % 24).padStart(2, "0") + ":00", ...perHour.map(r => r[k])])),
+      el("p", { textContent: L("Never recognized: ", "לא זוהו אף פעם: ") + site.stats.never.map(k => he() ? site.he[k] : k).join(", ") }));
   }
 
   document.body.append(tip);

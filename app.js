@@ -191,7 +191,6 @@ function relabel() {
   [...$("nights").children].slice(0, 5).forEach((b, k) => { b.textContent = shortDay(k); b.setAttribute("aria-label", nightName(k)); });
   document.querySelectorAll("#finder [data-night]").forEach(b => b.textContent = shortDay(+b.dataset.night));
   $("play").textContent = t(playing ? "Pause" : "Play");
-  $("end").replaceChildren(); buildEnd();
   if ($("finder").open) fillFinder(finderNight);
   document.title = LANG === "he" ? "היקארי: חמישה לילות של ציורים" : "Hikari: five nights of drawings";
   if (cur < 0) return;
@@ -213,8 +212,6 @@ function onScroll() {
   travel = Math.min(1, travel + Math.abs(y - lastY) / 2500);
   lastY = y;
   show(at(Math.max(0, Math.min(total - 1, y))));
-  document.documentElement.classList.toggle("ended", y > total - 40);
-  for (const id of ["stage", "ground", "playa"]) $(id).classList.toggle("away", y > total - 40);
 }
 
 // a place in time as one number: item 12, halfway through = 12.5
@@ -300,7 +297,7 @@ function drawTimeline(frames) {                             // frames: time sinc
     if (Math.abs(glide) < .015 || f < 0 || f >= items.length) glide = 0;
     else { brush(glide * frames); scrollTo(0, yFor(f)); }
   }
-  if (!stripW || scrollY > total - 40) return;
+  if (!stripW) return;
   const f = placeAt(Math.max(0, scrollY)), c = tctx, mid = stripW / 2, reach = Math.ceil(mid / THUMB) + 1;
   if (document.activeElement !== scrub || +scrub.value !== cur) scrub.value = cur;
   c.clearRect(0, 0, stripW, 68);
@@ -330,7 +327,7 @@ function setPlay(on) {
 function playNext(wait) {
   playTimer = setTimeout(() => {
     if (!playing) return;
-    if (cur >= items.length - 1) { setPlay(false); $("end").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth" }); return; }
+    if (cur >= items.length - 1) { setPlay(false); return; }
     go(cur + 1);
     const it = items[cur + 1];
     playNext(it && it.d ? (calm.matches ? 0 : replayMs(it.d)) + 750 : 2200);
@@ -550,7 +547,7 @@ function drawSunMoon(c, W, hz, h, t, { wide, zin }, k = 1) {
 }
 
 function drawSky(now) {
-  const over = scrollY > total - 40, h = over || cur < 0 ? 1 : items[cur].hour;
+  const h = cur < 0 ? 1 : items[cur].hour;
   const [hi, lo] = skyAt(h);
   top3 = mix(top3, hi, .06);
   low3 = mix(low3, lo, .06);
@@ -558,7 +555,7 @@ function drawSky(now) {
   const g = sctx.createLinearGradient(0, 0, 0, skyH);
   g.addColorStop(0, `rgb(${top3.map(Math.round)})`); g.addColorStop(1, `rgb(${low3.map(Math.round)})`);
   sctx.globalAlpha = 1; sctx.fillStyle = g; sctx.fillRect(0, 0, skyW, skyH);
-  const passed = !items.length ? 0 : over ? site.drawings.length : cur < 0 ? 0 : items[cur].passed;
+  const passed = cur < 0 ? 0 : items[cur].passed;
   const dim = 1 - day * .8, t = calm.matches ? 0 : now / 1000, streak = calm.matches ? 0 : travel * 46;
   for (let i = 0; i < passed; i++) {
     const d = site.drawings[i], s = d.star, fresh = Math.max(0, 1 - (passed - 1 - i) / 6);
@@ -567,10 +564,10 @@ function drawSky(now) {
     const r = s.s + fresh * 3;
     sctx.fillRect(s.x * skyW - r / 2, starY(d) - r / 2 - streak * s.s / 2, r, r + streak * s.s);
   }
-  const when = over ? site.drawings[site.drawings.length - 1].t : cur < 0 ? 0 : items[cur].t;
+  const when = cur < 0 ? 0 : items[cur].t;
   sctx.globalAlpha = 1;
-  if (when) drawSunMoon(sctx, skyW, over ? (playa.wide ? 230 : 150) : hz, h, when, playa);
-  hz += ((over ? skyH * 1.1 : hzHome) - hz) * (calm.matches ? 1 : .05);   // at the end the view tilts up to the stars
+  if (when) drawSunMoon(sctx, skyW, hz, h, when, playa);
+  hz += (hzHome - hz) * (calm.matches ? 1 : .05);
   drawLand(sctx, skyW, skyH, hz, day, playa);
   if (playa) { pctx.clearRect(0, 0, skyW, skyH); if (hz < skyH + 40) {
     lean += (pointer * .7 + .2 * Math.sin(scrollY / 2600) - lean) * .05;
@@ -591,7 +588,7 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 
-// ---- find yours, share, the end ------------------------------------------ //
+// ---- find yours, share ------------------------------------------ //
 let finderNight = -1;
 function fillFinder(night) {
   finderNight = night;
@@ -707,31 +704,6 @@ async function download() {
   } catch (e) { if (e.name !== "AbortError") toast(t("The picture didn't work. Try again.")); }
 }
 
-function buildEnd() {
-  const s = site.stats, max = s.top[0][1], end = $("end");
-  const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text || "" });
-  const numbers = el("div"); numbers.id = "numbers";
-  const [bday, bhour] = s.busiest[0].split(" ");
-  for (const [b, label] of [[num(s.drawings), "drawings"], [num(s.scans), "scans"], [num(s.squares), "squares of light"], [num(s.recognized), "the wall recognized"],
-    [s.busiest[1], LANG === "he" ? `ציורים בשעה העמוסה ביותר, יום ${DAYS_HE[DAYS.findIndex(x => x.startsWith(bday))]} מ-${bhour}` : `drawings in the busiest hour, ${bday} from ${bhour}`], [`${s.never.length} ${LANG === "he" ? "מתוך" : "of"} ${s.known}`, "shapes it knew but never spotted"]]) {
-    const d = el("div"); d.append(el("b", String(b)), el("span", t(label))); numbers.append(d);
-  }
-  const top = el("ol"); top.id = "top";
-  for (const [name, n] of s.top) {
-    const li = el("li"), bar = el("i"); bar.style.width = 100 * n / max + "%";
-    li.append(el("span", name === "fire" ? t("fire, stick figure") : shape(name)), bar, el("em", String(n))); top.append(li);
-  }
-  const credits = el("p"); credits.id = "credits"; credits.lang = "he"; credits.dir = "rtl";
-  credits.textContent = "ברקע, בציור חופשי: ״מרכבא״ (רוני דואק, ליאור פלג, איתמר פלוגי) · ״הארנב שרצה לעוף״ (צור סופר) · ״חתול של ניצחון״ Meowrage (סמיון פאים) · הטמפל ״הקונכייה״ (רן שאולי, שלי גביש שרון). מידברן 2026";
-  const insta = $("insta").cloneNode(true); insta.removeAttribute("id"); insta.classList.add("big");
-  insta.querySelector("span").textContent = t("Follow @hikari_torii");
-  const about = Object.assign(el("a", t("What was Hikari-E?")), { href: "about.html", className: "aboutbtn" });
-  const logo = Object.assign(el("img"), { src: "logo.png", alt: t("Hikari logo"), width: 88, height: 88, className: "logo" });
-  const back = el("button", t("Back to the first night")); back.onclick = () => scrollTo(0, 0);
-  end.append(el("h2", t("Every star is a drawing")), el("p", t("Tap one to open it.")), insta, numbers,
-    el("h3", t("What the wall saw most")), top, el("h3", t("Never recognized")), el("p", s.never.map(shape).join(", ")), credits, logo, back, about);
-}
-
 // ---- start -------------------------------------------------------------- //
 // player.js owns the sound; this page only plays along with it
 let muted = true;
@@ -790,7 +762,7 @@ function wire() {
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("hashchange", () => goTo(+location.hash.slice(1)));
   addEventListener("resize", () => {
-    if (cur >= 0 && scrollY <= total - 40) scrollTo(0, yFor(cur + .5));   // turning the phone keeps the drawing
+    if (cur >= 0) scrollTo(0, yFor(cur + .5));   // turning the phone keeps the drawing
     sizeSky(); sizeWall(); sizeTimeline(); placeLand(); makeSand(); });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) setPlay(false);
@@ -802,15 +774,7 @@ function wire() {
     else if (e.key === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); setPlay(!playing); }
     else if (e.key === "m") Player.toggle();
   });
-  addEventListener("click", e => {                          // at the end the stars are the index
-    if (!entered || scrollY <= total - 40 || e.target.closest("button, a, dialog")) return;
-    let best = null, near = 26 * 26;
-    for (const d of site.drawings) {
-      const q = (d.star.x * skyW - e.clientX) ** 2 + (starY(d) - e.clientY) ** 2;
-      if (q < near) { near = q; best = d; }
-    }
-    if (best) goTo(best.n);
-  });
+
 }
 
 fetch("drawings.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(async data => {
@@ -818,8 +782,8 @@ fetch("drawings.json").then(r => { if (!r.ok) throw new Error(r.status); return 
   pal = site.palette.map(h => ({ hex: h, rgb: hex(h.slice(1)) }));
   prepare(); wire(); buildTimeline(); loadFrame(); relabel();
   addEventListener("lang", relabel);
-  // the last item still needs a screen of scroll before the end section comes in
-  $("track").style.height = `calc(${total}px + 100vh)`;
+  // the page ends on the last drawing
+  $("track").style.height = `calc(${total - 1}px + 100vh)`;
   history.scrollRestoration = "manual";
   sizeSky(); sizeWall(); sizeTimeline(); placeLand(); makeSand(); hz = hzHome;
   await playaReady.catch(() => {});
