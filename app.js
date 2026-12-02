@@ -735,7 +735,8 @@ function buildEnd() {
 // ---- start -------------------------------------------------------------- //
 // player.js owns the sound; this page only plays along with it
 let muted = true;
-Player.watch(() => { sound = Player.sound; muted = Player.quiet; });
+const hear = () => { sound = Player.sound; muted = Player.quiet; };
+Player.watch(hear); hear();
 
 // The About page opens on top of this one, so the music and your place both stay
 let aboutFrame = null;
