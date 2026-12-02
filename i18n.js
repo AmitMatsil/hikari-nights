@@ -80,7 +80,9 @@ const HE = {
     "משטח של 1.5 על 1.8 מטר, עם 36 שורות של פס לד ו-3,240 נורות. שלוש נורות יצרו ריבוע אחד, אז בכל ציור היו 30 על 36 ריבועים.",
   "Five nights in numbers": "חמישה לילות במספרים",
   "drawings on this site": "ציורים באתר הזה", "presses of SCAN": "לחיצות על SCAN", "squares of light, at least": "ריבועים של אור, לפחות", "drawings the wall recognized": "ציורים שהקיר זיהה",
-  "hearts it recognized, more than any other shape": "לבבות שהקיר זיהה, יותר מכל צורה אחרת", "penises, counting the ones the wall missed": "בולבולים, כולל אלה שהקיר פספס", "drawings in the busiest hour, Wednesday from 02:00": "ציורים בשעה העמוסה ביותר, יום רביעי מ-02:00",
+  "hearts": "לבבות", "smiling faces": "פרצופים מחייכים", "penises": "בולבולים",
+  "shapes the wall knew but never recognized, like Pikachu and the watermelon": "צורות שהקיר הכיר ולא זיהה אף פעם, כמו פיקאצ'ו ואבטיח",
+  "We counted the hearts, faces and penises by eye too, including the ones the wall missed.": "את הלבבות, הפרצופים והבולבולים ספרנו גם בעין, כולל אלה שהקיר פספס.", "drawings in the busiest hour, Wednesday from 02:00": "ציורים בשעה העמוסה ביותר, יום רביעי מ-02:00",
   "About this site": "על האתר הזה",
   "Here you can scroll through the drawings people scanned from 2 to 7 November 2026, in order. Some replay exactly as they were painted. For the others only the scanned picture was saved, so their path is rebuilt, and the page says so.":
     "כאן אפשר לגלול בין הציורים שאנשים סרקו בין 2 ל-7 בנובמבר 2026, לפי הסדר. חלקם מוצגים בדיוק כמו שצוירו. מהאחרים נשמרה רק התמונה שנסרקה, ולכן סדר הציור שלהם שוחזר, וזה כתוב ליד הציור.",
