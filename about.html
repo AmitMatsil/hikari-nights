@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-dir>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05061a">
+<title>About Hikari-E, Midburn 2026</title>
+<meta name="description" content="Hikari-E was a light wall you could draw on at Midburn 2026. Draw with a joystick, press SCAN, and the wall answers.">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+:root { --ink: #f2f0ff; --soft: rgba(242,240,255,.76); --line: rgba(242,240,255,.18); --red: #cf2f45; --sand: #d9b48a;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden;
+  background: linear-gradient(#04051a, #160c36 900px, #1c0f2c 60%, #2a1826) #04051a; }
+#stars { position: absolute; top: 0; left: 0; width: 100%; height: 1000px; z-index: -1; }
+header { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: max(14px, env(safe-area-inset-top)) 20px 0; max-width: 1120px; margin: 0 auto; }
+a { color: inherit; }
+.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 600; }
+.pill:hover { border-color: var(--soft); }
+.insta { border: 0; color: #fff; background: linear-gradient(60deg, #b3560c, #c8243f 45%, #8a2a9c); } .insta:hover { filter: brightness(1.15); }
+a:focus-visible, button:focus-visible { outline: 2px solid #e8394f; outline-offset: 3px; }
+main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+h1 { font-size: clamp(40px, 7vw, 76px); line-height: 1.04; letter-spacing: -.03em; font-weight: 650; margin: 0 0 22px; text-wrap: balance; }
+h2 { font-size: clamp(27px, 4vw, 40px); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; }
+h3 { font-size: 20px; margin: 18px 0 4px; }
+p { margin: 0 0 16px; color: var(--soft); max-width: 62ch; text-wrap: pretty; }
+#hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px 72px; align-items: center; padding: 64px 0 110px; }
+#hero p { font-size: 20px; }
+section { padding: 0 0 100px; }
+
+/* the wall, small: red posts, beam and foot around a canvas of LEDs */
+.gate { position: relative; width: 76%; margin: 8% auto 11%; aspect-ratio: 30 / 36; }
+.gate canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.gate::before, .gate::after { content: ""; position: absolute; left: -7%; right: -7%; }
+.gate::before { top: -13%; bottom: 0; background: linear-gradient(90deg, #b3243a, #e84a5c 6%, transparent 6.200%, transparent 93.800%, #e84a5c 94%, #b3243a); }
+.gate { container-type: inline-size; }
+.gate i, .gate b { position: absolute; background: linear-gradient(#dd3c50, #a81f33); }
+.gate i { left: -17%; right: -17%; top: -5.600%; height: 5.600%; z-index: 1; } .gate b { left: -14%; right: -14%; top: 100%; height: 11.600%; }
+.gate span { position: absolute; z-index: 2; left: 0; right: 0; top: -9.600%; text-align: center; font: 700 11cqw/1 Georgia, "Times New Roman", serif; letter-spacing: .1em; color: #0c0709; text-shadow: 0 0 1px #e8a9a0; }
+.gate::after { display: none; }
+.gate img { position: absolute; z-index: 3; width: 5.700%; left: -6.350%; top: 25.400%; } .gate img:last-child { left: auto; right: -6.350%; }
+#mark { width: 84px; height: 84px; display: block; margin-bottom: 24px; }
+
+#steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 44px 40px; margin-top: 44px; }
+#steps .led { width: 100%; max-width: 250px; aspect-ratio: 30 / 36; background: #0b0708; outline: 5px solid #a3253a; display: block; }
+#pod { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 72px; align-items: center; }
+#keep { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px 72px; align-items: center; }
+#necklace { width: 100%; max-width: 280px; margin: 0 auto; display: block; }
+#podium { width: 100%; max-width: 480px; margin: 0 auto; display: block; }
+#podium .num circle { fill: #17132e; stroke: #fff; stroke-width: 1.6; } #podium .num text { fill: #fff; font: 700 12px var(--mono); }
+#pod ol { list-style: none; counter-reset: n; margin: 24px 0 0; padding: 0; }
+#pod li { counter-increment: n; position: relative; padding-inline-start: 46px; margin-bottom: 16px; min-height: 32px; }
+#pod li::before { content: counter(n); position: absolute; inset-inline-start: 0; top: 1px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--soft); display: grid; place-items: center; font: 700 15px var(--mono); }
+#pod li b { display: block; } #pod li span { color: var(--soft); }
+header .pill:not(.insta) { background: rgba(9,8,28,.82); }
+.mutebtn { padding: 0 13px; } .mutebtn.off .on, .mutebtn:not(.off) .x { display: none; }
+#cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 36px; }
+#cards figure { margin: 0; } #cards img { display: block; width: 100%; height: auto; border-radius: 4.500% / 3.200%; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+#cards figcaption { color: var(--soft); font-size: 15px; margin-top: 12px; }
+button { font: inherit; color: inherit; background: none; cursor: pointer; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.two h3 { margin-top: 0; }
+#facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 24px; margin: 36px 0 0; padding: 0; }
+#facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; } #facts dt { color: var(--soft); font-size: 15px; } #facts dd { margin: 0; font: 600 36px/1.2 var(--mono); color: var(--sand); }
+#row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+footer { border-top: 1px solid var(--line); padding: 28px 20px 60px; max-width: 1120px; margin: 0 auto; }
+footer p { font-size: 14px; }
+@media (max-width: 760px) { #cards { grid-template-columns: 1fr 1fr; gap: 20px 16px; } header { flex-wrap: wrap; } header .pill { padding: 0 14px; font-size: 15px; } #hero, .two, #pod, #keep { grid-template-columns: 1fr; } header .insta { display: none; } #facts { grid-template-columns: 1fr 1fr; } #hero { padding: 40px 0 80px; } section { padding-bottom: 76px; } #steps .led { max-width: 220px; } }
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header>
+  <a class="pill" href="./" data-t>Back to the nights</a>
+  <button class="pill lang" id="langbtn">עברית</button>
+  <button class="pill mutebtn"></button>
+  <a class="pill insta" dir="ltr" href="https://www.instagram.com/hikari_torii/" target="_blank" rel="noopener">@hikari_torii</a>
+</header>
+<main>
+  <div id="hero">
+    <div>
+      <img id="mark" src="logo.png" data-tl alt="Hikari logo: a red gate with the character for light">
+      <h1 data-t>A wall of light that draws back</h1>
+      <p data-t>Hikari-E stood in the desert at Midburn 2026, by Har Tzin. Hikari (光) is Japanese for light, and the wall was built like a red wooden gate.</p>
+      <p data-t>Anyone could walk up, draw something and press SCAN. If the wall recognized the drawing, it came alive with a show made for it.</p>
+    </div>
+    <div class="gate" dir="ltr"><canvas data-n="580,1139,290,1088,723,1051" role="img" data-tl aria-label="Festival drawings painting themselves on the wall"></canvas><i></i><b></b><span>HIKARI-E</span><img src="logo-red.png" alt=""><img src="logo-red.png" alt=""></div>
+  </div>
+
+  <section>
+    <h2 data-t>What happened at the wall</h2>
+    <div id="steps">
+      <div><canvas class="led" data-n="1141" aria-hidden="true"></canvas><h3 data-t>You drew</h3><p data-t>A joystick moved the cursor, a glowing knob picked the colour, and holding DRAW painted. Hold still, and it filled the whole area.</p></div>
+      <div><canvas class="led" data-n="1068" data-scan aria-hidden="true"></canvas><h3 data-t>It looked</h3><p data-t>SCAN sent a beam of light over your drawing while a computer in the desert worked out what it was. It had no internet.</p></div>
+      <div><canvas class="led" data-n="525" aria-hidden="true"></canvas><h3 data-t>It answered</h3><p data-t>It knew 139 shapes, and they set off 128 shows across the whole wall. Fourteen of them were games you played with the same joystick.</p></div>
+      <div><canvas class="led" data-n="300" aria-hidden="true"></canvas><h3 data-t>Or it didn't</h3><p data-t>When it had no idea, an old Midburn veteran told you so, in Hebrew. The more you missed in a row, the more fed up he got.</p></div>
+    </div>
+  </section>
+
+  <section id="pod">
+    <svg id="podium" viewBox="92 426 414 452" role="img" data-tl aria-label="Drawing of the podium: a red box with a white top, a colour dial, a joystick and the DRAW, UNDO and SCAN buttons" dir="ltr">
+      <defs><linearGradient id="pf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e01a22"/><stop offset="1" stop-color="#b00d16"/></linearGradient><linearGradient id="pp" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dfe3ea"/><stop offset="1" stop-color="#f8f9fb"/></linearGradient><radialGradient id="pb" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d5d8df"/></radialGradient><radialGradient id="pk"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#d9d6cc"/></radialGradient></defs>
+      <ellipse cx="300" cy="866" rx="205" ry="11" fill="#000" opacity=".35"/>
+      <path d="M118 668H480L462 866H126Z" fill="url(#pf)"/><path d="M122 796H468" stroke="#8d0a12" stroke-width="1.5"/>
+      <path d="M173 447H410L481 666L480 680H118V668Z" fill="#b8222b"/><path d="M173 447H410L480 666H119Z" fill="url(#pp)"/><path d="M208 449H376L434 663H171Z" fill="#fff" stroke="#d3d7de" stroke-width=".8"/>
+      <g fill="#6b7078" stroke="#3d4148"><ellipse cx="182" cy="468" rx="5" ry="3.400"/><ellipse cx="404" cy="474" rx="5" ry="3.400"/><ellipse cx="140" cy="653" rx="7" ry="5"/><ellipse cx="458" cy="652" rx="7" ry="5"/></g>
+      <image href="logo.png" x="217" y="449" width="20" height="17"/><image href="logo.png" x="352" y="451" width="20" height="17"/>
+      <text x="295" y="465" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#2d2730">Hikari - E</text>
+      <path d="M212 471H292L291 505H207ZM298 471H338L341 505H297Z" fill="none" stroke="#9aa0aa" stroke-width=".9"/><path d="M217 477H242" stroke="#d1242f" stroke-width="2"/><path d="M216 484H284M215 489.500H278M214 495H281M213 500.500H272" stroke="#8d929b" stroke-width="1.300"/>
+      <path fill="#e2453f" d="M201.0 566.0A101 54 0 0 1 205.1 550.8L240.6 556.1A64 35 0 0 0 238.0 566.0Z"/><path fill="#ee8438" d="M205.1 550.8A101 54 0 0 1 217.0 536.8L248.2 547.1A64 35 0 0 0 240.6 556.1Z"/><path fill="#f3c94a" d="M217.0 536.8A101 54 0 0 1 235.9 525.2L260.1 539.5A64 35 0 0 0 248.2 547.1Z"/><path fill="#3f9a55" d="M235.9 525.2A101 54 0 0 1 260.0 516.9L275.4 534.2A64 35 0 0 0 260.1 539.5Z"/><path fill="#5cb3dd" d="M260.0 516.9A101 54 0 0 1 287.6 512.5L292.9 531.4A64 35 0 0 0 275.4 534.2Z"/><path fill="#3d62c4" d="M287.6 512.5A101 54 0 0 1 316.4 512.5L311.1 531.4A64 35 0 0 0 292.9 531.4Z"/><path fill="#4a3480" d="M316.4 512.5A101 54 0 0 1 344.0 516.9L328.6 534.2A64 35 0 0 0 311.1 531.4Z"/><path fill="#a862a8" d="M344.0 516.9A101 54 0 0 1 368.1 525.2L343.9 539.5A64 35 0 0 0 328.6 534.2Z"/><path fill="#6e4630" d="M368.1 525.2A101 54 0 0 1 387.0 536.8L355.8 547.1A64 35 0 0 0 343.9 539.5Z"/><path fill="#f7f7f4" d="M387.0 536.8A101 54 0 0 1 398.9 550.8L363.4 556.1A64 35 0 0 0 355.8 547.1Z"/><path fill="#22242e" d="M398.9 550.8A101 54 0 0 1 403.0 566.0L366.0 566.0A64 35 0 0 0 363.4 556.1Z"/><path d="M201.0 566.0A101 54 0 0 1 403.0 566.0" fill="none" stroke="#fff"/>
+      <g fill="#d81e28" stroke="#9c101a" stroke-width=".7"><path d="M242 576L244.500 563H251.500L254 576Z"/><ellipse cx="248" cy="562" rx="6.500" ry="4.600"/><path d="M352 576L354.500 563H361.500L364 576Z"/><ellipse cx="358" cy="562" rx="6.500" ry="4.600"/></g>
+      <path d="M264 548V568A41 25 0 0 0 346 568V548Z" fill="#cfccc2"/><g stroke="#a9a69c" stroke-width="1.800"><path d="M345.6 551.6v22"/><path d="M340.4 554.3v22"/><path d="M342.3 558.4v22"/><path d="M336.0 560.2v22"/><path d="M336.0 564.4v22"/><path d="M329.2 565.0v22"/><path d="M327.2 569.0v22"/><path d="M320.3 568.5v22"/><path d="M316.6 572.0v22"/><path d="M310.3 570.3v22"/><path d="M305.0 573.0v22"/><path d="M299.7 570.3v22"/><path d="M293.4 572.0v22"/><path d="M289.7 568.5v22"/><path d="M282.8 569.0v22"/><path d="M280.8 565.0v22"/><path d="M274.0 564.4v22"/><path d="M274.0 560.2v22"/><path d="M267.7 558.4v22"/><path d="M269.6 554.3v22"/><path d="M264.4 551.6v22"/></g><path d="M341.9 548.0L345.6 551.6L340.4 554.3L342.3 558.4L336.0 560.2L336.0 564.4L329.2 565.0L327.2 569.0L320.3 568.5L316.6 572.0L310.3 570.3L305.0 573.0L299.7 570.3L293.4 572.0L289.7 568.5L282.8 569.0L280.8 565.0L274.0 564.4L274.0 560.2L267.7 558.4L269.6 554.3L264.4 551.6L268.1 548.0L264.4 544.4L269.6 541.7L267.7 537.6L274.0 535.8L274.0 531.6L280.8 531.0L282.8 527.0L289.7 527.5L293.4 524.0L299.7 525.7L305.0 523.0L310.3 525.7L316.6 524.0L320.3 527.5L327.2 527.0L329.2 531.0L336.0 531.6L336.0 535.8L342.3 537.6L340.4 541.7L345.6 544.4Z" fill="url(#pk)" stroke="#b5b2a8" stroke-width=".8"/>
+      <g fill="none" stroke="#e0202c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(305 547) skewX(-8)"><path d="M0 -17V-3M-13 -13L-8 -7M13 -13L8 -7M-20 -2H20M-5 -1C-6 8 -10 12 -17 14M5 -1V9C5 14 10 14 17 12"/></g>
+      <ellipse cx="212" cy="625.5" rx="27.5" ry="26" fill="#16161a"/><ellipse cx="212" cy="620" rx="23" ry="20.5" fill="url(#pb)" stroke="#b9bcc4" stroke-width=".8"/><text x="212" y="593" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="15" fill="#e3202c" stroke="#8f0d18" stroke-width=".5">DRAW</text><ellipse cx="274" cy="625.5" rx="27.5" ry="26" fill="#16161a"/><ellipse cx="274" cy="620" rx="23" ry="20.5" fill="url(#pb)" stroke="#b9bcc4" stroke-width=".8"/><text x="274" y="593" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="15" fill="#e3202c" stroke="#8f0d18" stroke-width=".5">UNDO</text><ellipse cx="359" cy="489.5" rx="22.5" ry="16.5" fill="#16161a"/><ellipse cx="359" cy="484" rx="18" ry="11.0" fill="url(#pb)" stroke="#b9bcc4" stroke-width=".8"/><text x="359" y="471.500" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="10.5" fill="#e3202c" stroke="#8f0d18" stroke-width=".5">SCAN</text>
+      <g fill="#5c626b"><circle cx="347" cy="610" r="2.500"/><circle cx="402" cy="610" r="2.500"/></g><ellipse cx="375" cy="615" rx="15" ry="9" fill="#e4e6eb" stroke="#a3a8b1"/><path d="M374 613L379 590" stroke="#8f959f" stroke-width="7" stroke-linecap="round"/><ellipse cx="382" cy="574" rx="13" ry="17" fill="#e9f2fb" fill-opacity=".92" stroke="#a9b7c6"/><path d="M376 566C378 561 384 560 388 563M377 582L388 570" stroke="#fff" stroke-width="2.500" fill="none"/>
+      <path d="M279 748H319L340 768V800L319 820H279L258 800V768Z" fill="#c9131d" stroke="#8d0a12" stroke-width="2"/><image href="logo-red.png" x="266" y="751" width="66" height="66"/>
+      <g class="num"><circle cx="302" cy="497" r="9.5"/><text x="302" y="501.3" text-anchor="middle">1</text></g><g class="num"><circle cx="413" cy="574" r="9.5"/><text x="413" y="578.3" text-anchor="middle">2</text></g><g class="num"><circle cx="176" cy="634" r="9.5"/><text x="176" y="638.3" text-anchor="middle">3</text></g><g class="num"><circle cx="312" cy="637" r="9.5"/><text x="312" y="641.3" text-anchor="middle">4</text></g><g class="num"><circle cx="393" cy="486" r="9.5"/><text x="393" y="490.3" text-anchor="middle">5</text></g>
+    </svg>
+    <div>
+      <h2 data-t>The podium</h2>
+      <p data-t>This red box stood a few steps in front of the wall. Everything you drew started here.</p>
+      <ol>
+        <li><b data-t>The colour dial</b><span data-t>Turn it to pick a colour. The knob glowed in the colour you chose.</span></li>
+        <li><b data-t>The joystick</b><span data-t>It moved the cursor around the wall.</span></li>
+        <li><b data-t>DRAW</b><span data-t>Hold it while you move to paint. Hold it still to fill an area.</span></li>
+        <li><b data-t>UNDO</b><span data-t>It took back your last square. Hold it to take back more.</span></li>
+        <li><b data-t>SCAN</b><span data-t>Press it when you're done, and see what the wall thinks.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="keep">
+    <div>
+      <h2 data-t>A necklace that kept your drawing</h2>
+      <p data-t>We made red necklaces with the Hikari torii symbol and gave them away at the event. Each one could save a drawing.</p>
+      <p data-t>Put the symbol on the podium and draw, and the necklace kept it. Come back later, put it down again, and your drawing was back on the wall, ready for you or a friend to carry on.</p>
+    </div>
+    <svg id="necklace" viewBox="0 0 300 330" role="img" data-tl aria-label="Drawing of the necklace: a red pendant with the Hikari torii symbol on a cord" dir="ltr">
+      <defs><linearGradient id="nk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4a56"/><stop offset=".5" stop-color="#cf1d2b"/><stop offset="1" stop-color="#930d19"/></linearGradient></defs>
+      <path d="M139 172C92 132 34 92 28 20M161 172C208 132 266 92 272 20" fill="none" stroke="#0a0712" stroke-width="7" stroke-linecap="round"/><path d="M139 172C92 132 34 92 28 20M161 172C208 132 266 92 272 20" fill="none" stroke="#8a6f5b" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 2.500"/>
+      <circle cx="150" cy="182" r="12" fill="none" stroke="#c9ccd4" stroke-width="4"/>
+      <path d="M121 196H187L233 242V296L187 326H121L75 296V242Z" transform="translate(-4 5)" fill="#000" opacity=".35"/>
+      <path d="M122 191H178L218 231V287L178 327H122L82 287V231Z" fill="url(#nk)" stroke="#7d0a14" stroke-width="3"/>
+      <image href="logo-red.png" x="89" y="198" width="122" height="122"/>
+    </svg>
+  </section>
+
+  <section>
+    <h2 data-t>Cards to trade</h2>
+    <p data-t>We made 120 trading cards. Each had a shape the wall knew, a silly attack and a hint about its show. You didn't have to copy the picture. Your own version counted.</p>
+    <p data-t>We gave the cards away during the event. Some camps got a card and an animation designed especially for them.</p>
+    <div id="cards">
+      <figure><img src="cards/cat.jpg" data-tl alt="The cat card: 130 HP, attack Pastry Comet" width="630" height="880" loading="lazy"><figcaption data-t>Cat</figcaption></figure>
+      <figure><img src="cards/mushroom.jpg" data-tl alt="The mushroom card: 90 HP, attack Shroom Boom" width="630" height="880" loading="lazy"><figcaption data-t>Mushroom</figcaption></figure>
+      <figure><img src="cards/torii.jpg" data-tl alt="The Torii Gate card: 100 HP, attack Gate of Light" width="630" height="880" loading="lazy"><figcaption data-t>Torii Gate</figcaption></figure>
+      <figure><img src="cards/back.jpg" data-tl alt="The back of every card: find the wall, draw what's on the card your own way, press Scan" width="630" height="880" loading="lazy"><figcaption data-t>The back, with how to play</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="two">
+    <div><h3 data-t>A wall that remembered</h3><p data-t>When nobody was drawing, the wall replayed what people had drawn before, square by square, in the order they painted it.</p></div>
+    <div><h3 data-t>What it was made of</h3><p data-t>A surface of 1.5 by 1.8 metres, with 36 rows of LED strip and 3,240 lights. Three lights made one square, so every drawing had 30 by 36 squares.</p></div>
+  </section>
+
+  <section>
+    <h2 data-t>Five nights in numbers</h2>
+    <dl id="facts"></dl>
+  </section>
+
+  <section>
+    <h2 data-t>About this site</h2>
+    <p data-t>Here you can scroll through the drawings people scanned from 2 to 7 November 2026, in order. Some replay exactly as they were painted. For the others only the scanned picture was saved, so their path is rebuilt, and the page says so.</p>
+    <p data-t>We took out hate symbols. Everything else is here the way people drew it, rude ones included. A drawing being here is a record of what happened at the wall, not our message.</p>
+    <p data-t>Around the wall are 3D versions of other works from Midburn 2026. Most of their makers are credited at the end of the timeline.</p>
+    <p data-t>Is one of the drawings yours, or do you want it taken down? Write to us on Instagram with its number.</p>
+    <div id="row"><a class="pill" href="./" data-t>See the drawings</a><a class="pill insta" dir="auto" href="https://www.instagram.com/hikari_torii/" target="_blank" rel="noopener" data-t>Follow @hikari_torii</a></div>
+  </section>
+</main>
+<footer><p data-t>Hikari-E was an artwork shown at Midburn 2026. This is our own page, not an official Midburn site.</p></footer>
+<script src="i18n.js"></script>
+<script src="sound.js"></script>
+<script src="player.js"></script>
+<script src="about.js"></script>
+</body>
+</html>
