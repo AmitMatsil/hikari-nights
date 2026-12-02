@@ -1,8 +1,5 @@
 "use strict";
 // The About page: real drawings from drawings.json paint themselves on small walls.
-// What the wall recognized + what it missed or misread, counted by eye on 3 Dec 2026
-// (the drawings are listed in festival-stats.md)
-const HEARTS = 47 + 51, SMILES = 19 + 36, PENISES = 25 + 26;
 const GW = 30, GH = 36, OFF = 31, CELL = 14;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -71,11 +68,11 @@ if (home) {
 }
 stars();
 fetch("drawings.json").then(r => r.json()).then(site => {
+  showStats(site);
   const art = stamps(site.palette), s = site.stats, n = v => v.toLocaleString("en-US");
   document.querySelectorAll("canvas[data-n]").forEach(c => play(c, site, art));
-  for (const [v, label] of [[n(s.drawings), "drawings on this site"], [n(s.scans), "presses of SCAN"], [n(s.squares), "squares of light, at least"], [s.recognized, "drawings the wall recognized"],
-    [HEARTS, "hearts"], [SMILES, "smiling faces"], [PENISES, "penises"],
-    [s.never.length, "shapes the wall knew but never recognized, like Pikachu and the watermelon"], [s.busiest[1], "drawings in the busiest hour, Wednesday from 02:00"]]) {
+  // the rest of the numbers are in the pictures (stats.js)
+  for (const [v, label] of [[n(s.drawings), "drawings on this site"], [n(s.scans), "presses of SCAN"], [s.recognized, "drawings the wall recognized"]]) {
     const d = document.createElement("div");
     const dt = Object.assign(document.createElement("dt"), { textContent: t(label) });
     dt.dataset.t = label;
