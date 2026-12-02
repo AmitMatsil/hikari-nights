@@ -45,8 +45,10 @@ button[aria-pressed=true], button[aria-current=true] { background: var(--ink); c
 #stage.away { opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }
 #nights { display: flex; gap: 6px; }
 #nights button { padding: 0 13px; font: 600 13px var(--mono); }
-#about { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); color: inherit; text-decoration: none; font: 600 17px var(--mono); pointer-events: auto; }
-#about:hover { border-color: var(--soft); }
+.aboutbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #ffd23d; color: #1a1020; font-weight: 700;
+  text-decoration: none; pointer-events: auto; box-shadow: 0 0 22px rgba(255,210,61,.45); }
+.aboutbtn:hover { background: #ffe27a; }
+#share svg, #download svg { display: none; }
 .textlink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: inherit; }
 .insta span { unicode-bidi: plaintext; }
 #nights .lang { padding: 0 11px; }
@@ -112,10 +114,12 @@ dialog::backdrop { background: rgba(3,3,12,.8); }
 #toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--ink); color: #0a0a18;
   border-radius: 999px; padding: 8px 18px; z-index: 12; }
 @media (max-width: 820px) and (min-height: 521px) { :root { --wall: min(62vw, calc((100svh - 404px) / 1.55)); } #wallbox { margin-top: calc(var(--wall) * .17 + 74px); } }
-@media (max-width: 480px) { :root { --wall: min(62vw, calc((100svh - 404px) / 1.55)); } #wallbox { margin-top: calc(var(--wall) * .17 + 74px); } #nights { gap: 3px; } #nights button, #nights .lang { padding: 0 8px; } .he #nights button:not(.lang):not(#mute) { min-width: 40px; } #about { width: 38px; } .row button { padding: 0 13px; font-size: 14px; } #controls { gap: 6px; flex-wrap: nowrap; } #controls button { padding: 0 10px; white-space: nowrap; } #insta { padding: 0 12px; } #insta span { display: none; } #nights { gap: 4px; }
+@media (max-width: 640px) { #controls { gap: 6px; flex-wrap: nowrap; } #controls button { padding: 0 10px; font-size: 14px; white-space: nowrap; } #insta { padding: 0 12px; } #insta span, #share span, #download span { display: none; } #share svg, #download svg { display: block; } #share, #download { min-width: 44px; } #controls .aboutbtn { padding: 0 13px; } }
+@media (max-width: 480px) { :root { --wall: min(62vw, calc((100svh - 404px) / 1.55)); } #wallbox { margin-top: calc(var(--wall) * .17 + 74px); } #nights { gap: 3px; } #nights button, #nights .lang { padding: 0 8px; } .he #nights button:not(.lang):not(#mute) { min-width: 40px; } .row button { padding: 0 13px; font-size: 14px; }  #nights { gap: 4px; }
   #finder header { padding: 12px 10px; gap: 4px; } #finder header button { padding: 0 9px; font-size: 14px; } }
 @media (min-width: 700px) { #numbers { grid-template-columns: repeat(3, 1fr); } }
-@media (max-height: 520px) { #nights { gap: 4px; } #nights button { padding: 0 9px; } :root { --wall: min(34vw, calc((100svh - 64px) / 1.55)); }
+@media (max-width: 389px) { #controls { gap: 4px; } #controls button { padding: 0 7px; } #controls .aboutbtn { padding: 0 10px; } #insta { padding: 0 10px; } }
+@media (max-height: 520px) { #insta span, #share span, #download span { display: none; } #share svg, #download svg { display: block; } #insta { padding: 0 12px; } #controls { gap: 6px; } #controls button { padding: 0 12px; } #nights { gap: 4px; } #nights button { padding: 0 9px; } :root { --wall: min(34vw, calc((100svh - 64px) / 1.55)); }
   #stage { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: 1fr auto auto; gap: 6px; place-items: center; }
   #strip { display: none; } #timeline { grid-row: 3; grid-column: 1 / -1; }
   #wallbox { margin-inline: calc(var(--wall) * .2); grid-row: 1 / 3; grid-column: 2; } #nights { flex-wrap: wrap; justify-content: center; } #controls { grid-column: 1; grid-row: 2; }
@@ -129,7 +133,7 @@ dialog::backdrop { background: rgba(3,3,12,.8); }
 <canvas id="playa" aria-hidden="true"></canvas>
 
 <main id="stage">
-  <nav id="nights" data-tl aria-label="Nights"><button id="mute" class="mutebtn"></button><a id="about" href="about.html" data-tl aria-label="About Hikari" title="About Hikari">?</a><button class="lang" data-short="1" id="langbtn">עב</button></nav>
+  <nav id="nights" data-tl aria-label="Nights"><button id="mute" class="mutebtn"></button><button class="lang" data-short="1" id="langbtn">עב</button></nav>
   <div id="wallbox"><canvas id="glow" width="30" height="36" aria-hidden="true"></canvas>
     <svg id="frame" viewBox="0 0 300 360" aria-hidden="true">
       <defs>
@@ -155,8 +159,9 @@ dialog::backdrop { background: rgba(3,3,12,.8); }
   <div class="row" id="controls" data-dir>
     <button id="play" aria-pressed="false">Play</button>
     <button id="find" data-t>Find yours</button>
-    <button id="share" data-t>Share</button>
-    <button id="download" data-t>Download</button>
+    <button id="share" data-tl aria-label="Share"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg><span data-t>Share</span></button>
+    <button id="download" data-tl aria-label="Download"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M5 20h14"/></svg><span data-t>Download</span></button>
+    <a id="about" class="aboutbtn" href="about.html" data-tl aria-label="About Hikari"><span data-t>About</span></a>
     <a id="insta" class="insta" href="https://www.instagram.com/hikari_torii/" target="_blank" rel="noopener" data-tl aria-label="Hikari on Instagram, @hikari_torii"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.200" cy="6.800" r="1" fill="currentColor" stroke="none"/></svg><span>@hikari_torii</span></a>
   </div>
 </main>
@@ -172,7 +177,7 @@ dialog::backdrop { background: rgba(3,3,12,.8); }
     <h1 data-t>Five nights of light</h1>
     <p data-t>People walked up to a light wall at the festival and drew about 1,200 pictures. Scroll to move through time. Stop, and a drawing paints itself. Each one leaves a star.</p>
     <div class="row"><button class="go" id="loud" data-t>Enter</button></div>
-    <div class="row" id="gatelinks"><a class="textlink" href="about.html" data-t>What is this?</a><button class="lang" id="gatelang">עברית</button><a  class="insta" href="https://www.instagram.com/hikari_torii/" target="_blank" rel="noopener" data-tl aria-label="Hikari on Instagram, @hikari_torii"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.200" cy="6.800" r="1" fill="currentColor" stroke="none"/></svg><span>@hikari_torii</span></a></div>
+    <div class="row" id="gatelinks"><a class="aboutbtn" href="about.html" data-t>What is this?</a><button class="lang" id="gatelang">עברית</button><a  class="insta" href="https://www.instagram.com/hikari_torii/" target="_blank" rel="noopener" data-tl aria-label="Hikari on Instagram, @hikari_torii"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><circle cx="17.200" cy="6.800" r="1" fill="currentColor" stroke="none"/></svg><span>@hikari_torii</span></a></div>
   </div>
 </div>
 <button id="mute2" class="mutebtn"></button>

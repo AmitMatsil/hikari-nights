@@ -99,7 +99,9 @@ class CosmicSound {
   start() {
     const t = this.ctx.currentTime;
     this.nextChord = t + .1; this.nextStar = t + 4;
-    this.master.gain.setTargetAtTime(this.level, t, .3);
+    this.master.gain.setValueAtTime(0, t);
+    this.master.gain.linearRampToValueAtTime(this.level, t + .8);
+    this.hushed = false;
     // a rising chord straight away, so you know the sound is on
     [440, 523.25, 659.25, 880, 1318.5].forEach((f, i) => this.note(f, t + .1 + i * .28, .25, .3, 4, .07, "triangle", this.hall));
     this.schedule(t + 3);
@@ -119,7 +121,14 @@ class CosmicSound {
     this.note(f * 2.76, t, .01, .01, .7, .006, "sine", this.hall);
   }
 
-  mute(on) { this.master.gain.setTargetAtTime(on ? 0 : this.level, this.ctx.currentTime, on ? .15 : .8); }
+  mute(on) {
+    if (on === this.hushed) return;                                 // already so: leave the fade alone
+    this.hushed = on;
+    const g = this.master.gain, t = this.ctx.currentTime;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(g.value, t);
+    g.linearRampToValueAtTime(on ? 0 : this.level, t + (on ? .3 : .9));
+  }
 
   daylight(d) {
     if (Math.abs(d - this.day) < .02) return;

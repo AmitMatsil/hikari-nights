@@ -5,7 +5,7 @@
 const HE = {
   // the timeline
   "Play": "ניגון", "Pause": "עצירה", "Find yours": "איפה שלי?", "Share": "שיתוף", "Download": "הורדה", "Close": "סגירה",
-  "Turn sound on": "להפעיל צליל", "Mute": "להשתיק", "About Hikari": "על היקארי", "Nights": "לילות", "The light wall": "קיר האורות",
+  "Turn sound on": "להפעיל צליל", "Mute": "להשתיק", "About Hikari": "על היקארי", "About": "אודות", "Nights": "לילות", "The light wall": "קיר האורות",
   "Move through the festival": "תנועה לאורך הפסטיבל", "Find your drawing": "מצאו את הציור שלכם",
   "Hikari logo: a red gate with the character for light": "הלוגו של היקארי: שער אדום עם הסימן היפני לאור", "Hikari logo": "הלוגו של היקארי",
   "Hikari on Instagram, @hikari_torii": "היקארי באינסטגרם, @hikari_torii",

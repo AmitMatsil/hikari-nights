@@ -725,7 +725,7 @@ function buildEnd() {
   credits.textContent = "ברקע, בציור חופשי: ״מרכבא״ (רוני דואק, ליאור פלג, איתמר פלוגי) · ״הארנב שרצה לעוף״ (צור סופר) · ״חתול של ניצחון״ Meowrage (סמיון פאים) · הטמפל ״הקונכייה״ (רן שאולי, שלי גביש שרון). מידברן 2026";
   const insta = $("insta").cloneNode(true); insta.removeAttribute("id"); insta.classList.add("big");
   insta.querySelector("span").textContent = t("Follow @hikari_torii");
-  const about = Object.assign(el("a", t("What was Hikari-E?")), { href: "about.html", className: "textlink" });
+  const about = Object.assign(el("a", t("What was Hikari-E?")), { href: "about.html", className: "aboutbtn" });
   const logo = Object.assign(el("img"), { src: "logo.png", alt: t("Hikari logo"), width: 88, height: 88, className: "logo" });
   const back = el("button", t("Back to the first night")); back.onclick = () => scrollTo(0, 0);
   end.append(el("h2", t("Every star is a drawing")), el("p", t("Tap one to open it.")), insta, numbers,
@@ -762,7 +762,7 @@ function enter() {
   entered = true;
   document.documentElement.classList.add("inside");
   $("gate").classList.add("gone"); $("gate").inert = true;
-  Player.begin();
+  Player.begin("enter");
   settled();
 }
 
