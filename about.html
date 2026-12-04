@@ -55,9 +55,42 @@ section { padding: 0 0 100px; }
 #pod li b { display: block; } #pod li span { color: var(--soft); }
 header .pill:not(.insta) { background: rgba(9,8,28,.82); }
 .mutebtn { padding: 0 13px; } .mutebtn.off .on, .mutebtn:not(.off) .x { display: none; }
-#cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 36px; }
-#cards figure { margin: 0; } #cards img { display: block; width: 100%; height: auto; border-radius: 4.500% / 3.200%; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
-#cards figcaption { color: var(--soft); font-size: 15px; margin-top: 12px; }
+#fan { --w: clamp(84px, 17vw, 200px); --spread: clamp(22px, 9vw, 124px); --turn: 7deg; position: relative; height: calc(var(--w) * 1.4 + 70px); margin: 48px 0 0; }
+.fancard { position: absolute; left: 50%; top: 24px; width: var(--w); margin-left: calc(var(--w) / -2); padding: 0; border: 0; background: none;
+  transform: translateX(calc(var(--k) * var(--spread))) translateY(calc(var(--a) * 9px)) rotate(calc(var(--k) * var(--turn))); transform-origin: 50% 130%; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.fancard img { display: block; width: 100%; height: auto; border-radius: 4.500% / 3.200%; box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+.fancard:hover, .fancard:focus-visible { transform: translateX(calc(var(--k) * var(--spread))) translateY(-26px) rotate(0deg) scale(1.08); z-index: 30 !important; }
+html.decked { overflow: hidden; } #deck[hidden], #view[hidden] { display: none; }
+#deck { position: fixed; inset: 0; z-index: 50; overflow-y: auto; overscroll-behavior: contain; background: #07061a; padding: max(16px, env(safe-area-inset-top)) 20px 80px; }
+.deckhead, #kinds, .decktip, #binder { max-width: 1180px; margin-inline: auto; }
+.deckhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; } .deckhead h2 { margin: 4px 0 0; } #count { margin: 0 0 14px; }
+#kinds { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
+.chip i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); } .chip small { color: var(--soft); font: 500 13px var(--mono); }
+.chip[aria-pressed=true] { background: var(--ink); color: #120e24; border-color: var(--ink); } .chip[aria-pressed=true] small { color: #4a4566; }
+.decktip { font-size: 15px; margin-top: 14px; margin-bottom: 0; }
+#binder { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 18px; margin-top: 22px; }
+.slot { position: relative; padding: 0; border: 0; border-radius: 5% / 3.600%; overflow: hidden; aspect-ratio: 250 / 350; box-shadow: 0 10px 26px rgba(0,0,0,.5);
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
+.slot img { display: block; width: 100%; height: 100%; }
+.slot::after, #shine { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; mix-blend-mode: overlay;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.9), transparent 42%),
+    linear-gradient(115deg, transparent 25%, rgba(255,60,200,.55) 40%, rgba(60,220,255,.55) 50%, rgba(255,230,60,.55) 60%, transparent 75%);
+  background-size: 100% 100%, 220% 220%; background-position: 0 0, var(--mx, 50%) var(--my, 50%); }
+.slot.lit::after, #big.lit #shine { opacity: 1; } .slot:hover, .slot:focus-visible { z-index: 2; }
+.slot.deal { animation: deal .5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes deal { from { opacity: 0; transform: translateY(60px) rotate(-10deg) scale(.7); } }
+#view { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; background: rgba(3,2,12,.9); }
+#big { --turn: 0deg; position: relative; width: min(84vw, calc((100svh - 170px) * .714), 460px); aspect-ratio: 630 / 882; transform-style: preserve-3d; touch-action: none; cursor: pointer;
+  transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--turn))); transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+#big.flip { --turn: 180deg; }
+#big img, #shine { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 4.500% / 3.200%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+#big img { box-shadow: 0 30px 80px rgba(0,0,0,.65); } #bigback { transform: rotateY(180deg); }
+#bignum { margin: 6px 0 0; font: 500 15px var(--mono); color: var(--soft); text-align: center; }
+.viewrow { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; } .viewrow .pill { background: rgba(9,8,28,.82); }
+.he #prev svg, .he #next svg { transform: scaleX(-1); }
+@media (max-width: 760px) { #fan { --turn: 4.5deg; } #binder { grid-template-columns: repeat(3, 1fr); gap: 14px 10px; } .deckhead h2 { font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) { .fancard, #big, .slot { transition: none; } }
 button { font: inherit; color: inherit; background: none; cursor: pointer; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
 .two h3 { margin-top: 0; }
@@ -75,7 +108,7 @@ th, td { padding: 4px 12px 4px 0; text-align: start; border-bottom: 1px solid va
 #row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
 footer { border-top: 1px solid var(--line); padding: 28px 20px 60px; max-width: 1120px; margin: 0 auto; }
 footer p { font-size: 14px; }
-@media (max-width: 760px) { #gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: -20px; padding: 0 20px 12px; } #gallery figure { flex: 0 0 84%; scroll-snap-align: center; } #cards { grid-template-columns: 1fr 1fr; gap: 20px 16px; } header { flex-wrap: wrap; } header .pill { padding: 0 14px; font-size: 15px; } #hero, .two, #pod, #keep { grid-template-columns: 1fr; } header .insta { display: none; } #facts { grid-template-columns: 1fr 1fr; } #hero { padding: 40px 0 80px; } section { padding-bottom: 76px; } #steps .led { max-width: 220px; } }
+@media (max-width: 760px) { #gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: -20px; padding: 0 20px 12px; } #gallery figure { flex: 0 0 84%; scroll-snap-align: center; } header { flex-wrap: wrap; } header .pill { padding: 0 14px; font-size: 15px; } #hero, .two, #pod, #keep { grid-template-columns: 1fr; } header .insta { display: none; } #facts { grid-template-columns: 1fr 1fr; } #hero { padding: 40px 0 80px; } section { padding-bottom: 76px; } #steps .led { max-width: 220px; } }
 </style>
 </head>
 <body>
@@ -159,12 +192,8 @@ footer p { font-size: 14px; }
     <h2 data-t>Cards to trade</h2>
     <p data-t>We made 120 trading cards. Each had a shape the wall knew, a silly attack and a hint about its show. You didn't have to copy the picture. Your own version counted.</p>
     <p data-t>We gave the cards away during the event. Some camps got a card and an animation designed especially for them.</p>
-    <div id="cards">
-      <figure><img src="cards/cat.jpg" data-tl alt="The cat card: 130 HP, attack Pastry Comet" width="630" height="880" loading="lazy"><figcaption data-t>Cat</figcaption></figure>
-      <figure><img src="cards/mushroom.jpg" data-tl alt="The mushroom card: 90 HP, attack Shroom Boom" width="630" height="880" loading="lazy"><figcaption data-t>Mushroom</figcaption></figure>
-      <figure><img src="cards/torii.jpg" data-tl alt="The Torii Gate card: 100 HP, attack Gate of Light" width="630" height="880" loading="lazy"><figcaption data-t>Torii Gate</figcaption></figure>
-      <figure><img src="cards/back.jpg" data-tl alt="The back of every card: find the wall, draw what's on the card your own way, press Scan" width="630" height="880" loading="lazy"><figcaption data-t>The back, with how to play</figcaption></figure>
-    </div>
+    <div id="fan"></div>
+    <div class="allrow"><button class="pill gold" id="opendeck" data-t>See all 120 cards</button></div>
   </section>
 
   <section class="two">
@@ -191,11 +220,24 @@ footer p { font-size: 14px; }
     <div id="row"><a class="pill" href="./" data-t>See the drawings</a><a class="pill insta" dir="auto" href="https://www.instagram.com/hikari_torii/" target="_blank" rel="noopener" data-t>Follow @hikari_torii</a></div>
   </section>
 </main>
+
+<div id="deck" hidden role="dialog" aria-modal="true" data-tl aria-label="The whole deck" data-dir>
+  <div class="deckhead"><div><h2 data-t>The whole deck</h2><p id="count"></p></div><button class="pill" id="closedeck" data-t>Close</button></div>
+  <div id="kinds" role="group" data-tl aria-label="Card types"></div>
+  <p class="decktip" data-t>Tap a card to see it big. Tap the big card to turn it over.</p>
+  <div id="binder"></div>
+  <div id="view" hidden>
+    <div id="big"><img id="bigface" alt=""><img id="bigback" src="cards/back.jpg" data-tl alt="The back of every card: find the wall, draw what's on the card your own way, press Scan" width="630" height="880"><i id="shine"></i></div>
+    <p id="bignum"></p>
+    <div class="viewrow"><button class="pill" id="prev" data-tl aria-label="Previous card"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pill" id="flip" data-t>Turn over</button><button class="pill" id="next" data-tl aria-label="Next card"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="pill" id="closeview" data-t>All cards</button></div>
+  </div>
+</div>
 <footer><p data-t>Hikari-E was an artwork shown at Midburn 2026. This is our own page, not an official Midburn site.</p></footer>
-<script src="i18n.js?v=b0f7eb8f"></script>
-<script src="sound.js?v=b0f7eb8f"></script>
-<script src="player.js?v=b0f7eb8f"></script>
-<script src="stats.js?v=b0f7eb8f"></script>
-<script src="about.js?v=b0f7eb8f"></script>
+<script src="i18n.js?v=63f0b5ae"></script>
+<script src="sound.js?v=63f0b5ae"></script>
+<script src="player.js?v=63f0b5ae"></script>
+<script src="stats.js?v=63f0b5ae"></script>
+<script src="deck.js?v=63f0b5ae"></script>
+<script src="about.js?v=63f0b5ae"></script>
 </body>
 </html>
